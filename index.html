@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revista del Héroe</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: white;
+    }
+
+    header {
+        text-align: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #1e293b, #0f172a);
+        font-size: 2.5em;
+        font-weight: bold;
+        letter-spacing: 2px;
+    }
+
+    .menu {
+    background: #020617;
+    padding: 10px 0;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    justify-content: center; /* centra horizontal */
+    flex-wrap: wrap; /* para celular */
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    margin: 5px 15px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #cbd5f5;
+    font-size: 0.95em;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.menu a:hover {
+    color: #22c55e;
+    transform: scale(1.1);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 10px;
+    min-width: 220px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+    z-index: 999;
+}
+
+.submenu a {
+    display: block;
+    padding: 8px 12px;
+    color: #cbd5f5;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background 0.3s;
+}
+
+.submenu a:hover {
+    background: #334155;
+    color: #22c55e;
+}
+
+    .productos {
+        padding: 40px 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+    }
+
+    .card {
+        background: #1e293b;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.8);
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .card-content {
+        padding: 15px;
+    }
+
+    .card h3 {
+        margin: 10px 0;
+    }
+
+    .card p {
+        font-size: 0.9em;
+        color: #cbd5f5;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 15px;
+        background: #22c55e;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.3s;
+    }
+
+    .btn:hover {
+        background: #16a34a;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: #020617;
+        font-size: 0.9em;
+        color: #94a3b8;
+    }
+</style>
+</head>
+
+<script>
+function toggleMenu(event) {
+    event.preventDefault();
+    let menu = document.getElementById("submenu");
+
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// cerrar si se hace clic fuera
+document.addEventListener("click", function(e) {
+    let menu = document.getElementById("submenu");
+    let button = document.querySelector(".dropdown");
+
+    if (!button.contains(e.target)) {
+        menu.style.display = "none";
+    }
+});
+</script>
+
+<body>
+
+<header>
+    Revista del Héroe
+</header>
+
+<nav class="menu">
+    <ul>
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Salud y Deportes</a></li>
+        <li><a href="#">Moda y Belleza</a></li>
+        <li><a href="#">Finanzas e Inversiones</a></li>
+        <li><a href="#">Militares</a></li>
+        <li class="dropdown">
+    <a href="#" onclick="toggleMenu(event)">Todas las Categorías ▼</a>
+
+    <div id="submenu" class="submenu">
+        <a href="#">Relaciones</a>
+        <a href="#">Negocios y Carrera</a>
+        <a href="#">Espiritualidad</a>
+        <a href="#">Sexualidad</a>
+        <a href="#">Entretenimiento</a>
+        <a href="#">Culinaria y Gastronomía</a>
+        <a href="#">Idiomas</a>
+        <a href="#">Derecho</a>
+        <a href="#">Apps y Software</a>
+        <a href="#">Literatura</a>
+        <a href="#">Casa y Construcción</a>
+        <a href="#">Desarrollo Personal</a>
+        <a href="#">Animales y Plantas</a>
+        <a href="#">Educación</a>
+        <a href="#">Diseño</a>
+        <a href="#">Música y Artes</a>
+        <a href="#">Ecología y Medio Ambiente</a>
+        <a href="#">Tecnología de la Información</a>
+    </div>
+</li>
+    </ul>
+</nav>
+
+<section class="productos">
+
+    <div class="card">
+        <img src="https://picsum.photos/300/200?random=1">
+        <div class="card-content">
+            <h3>Producto Héroe 1</h3>
+            <p>Descripción breve de este producto increíble.</p>
+            <a class="btn" href="https://wa.me/573015556971?text=Hola%20estoy%20interesado%20en%20tu%20producto,%20dame%20mas%20informaci%C3%B3n" target="_blank">
+                Comprar ahora
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://picsum.photos/300/200?random=2">
+        <div class="card-content">
+            <h3>Producto Héroe 2</h3>
+            <p>Un producto destacado con gran calidad.</p>
+            <a class="btn" href="https://wa.me/573015556971?text=Hola%20estoy%20interesado%20en%20tu%20producto,%20dame%20mas%20informaci%C3%B3n" target="_blank">
+                Comprar ahora
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://picsum.photos/300/200?random=3">
+        <div class="card-content">
+            <h3>Producto Héroe 3</h3>
+            <p>Ideal para quienes buscan lo mejor.</p>
+            <a class="btn" href="https://wa.me/573015556971?text=Hola%20estoy%20interesado%20en%20tu%20producto,%20dame%20mas%20informaci%C3%B3n" target="_blank">
+                Comprar ahora
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://picsum.photos/300/200?random=4">
+        <div class="card-content">
+            <h3>Producto Héroe 4</h3>
+            <p>Diseño moderno y funcionalidad premium.</p>
+            <a class="btn" href="https://wa.me/573015556971?text=Hola%20estoy%20interesado%20en%20tu%20producto,%20dame%20mas%20informaci%C3%B3n" target="_blank">
+                Comprar ahora
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://picsum.photos/300/200?random=5">
+        <div class="card-content">
+            <h3>Producto Héroe 5</h3>
+            <p>Una opción destacada entre nuestros clientes.</p>
+            <a class="btn" href="https://wa.me/573015556971?text=Hola%20estoy%20interesado%20en%20tu%20producto,%20dame%20mas%20informaci%C3%B3n" target="_blank">
+                Comprar ahora
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Revista del Héroe - Todos los derechos reservados
+</footer>
+
+</body>
+</html>
